@@ -101,6 +101,49 @@ That one is a real finding rather than a scheduling failure: six people can
 manage and only three cannot, so the floor bench runs out before the week does.
 Signing one more person off to wait on tables closes it.
 
+### Talking to the router
+
+The router is the core of the whole thing: give it one shift and it returns
+everyone who can work it, ranked, plus a reason for every person who cannot.
+The weekly rota and the sick-cover tool are both just the router called in a
+loop — there is one implementation of the rules, so they cannot drift apart.
+
+You can ask it directly:
+
+```bash
+npm run router -- --role SECURITY --free
+```
+
+```
+Security · SAT 29 Aug · 16:00–00:00
+Routed against an empty week — pure capability, ignoring current commitments.
+
+Can work it (1), best first:
+   1. Ali            7.5h of 24h cap   below contracted hours, primary role, specialist, preferred shift
+      not yet on the rota this week
+
+Cannot work it (15):
+  NO_SKILL               Joey, Dominic, Ella, Carla, Eli, Nef, John, Lakpa, ...
+```
+
+`--free` asks "who could **ever** do this job". Without it the router answers
+against the live week, so it also accounts for who is already committed:
+
+```
+Bartender · SAT 29 Aug · 16:00–00:00
+Routed against the generated week of 2026-08-24.
+
+  NOBODY CAN WORK THIS.
+
+Cannot work it (16):
+  NO_SKILL               Lakpa, Maria, Oli, Rahul, Samir, Zain, Christopher, Hasan, Ali
+  DOUBLE_SHIFT           Joey, Ella, Carla, Eli, Nef, John
+  INSUFFICIENT_REST      Dominic
+```
+
+`--role`, `--date`, `--start`, `--end` describe the shift; `--roles` lists every
+job it understands; `--rota <file>` routes against a saved week; `--json` pipes.
+
 ### When someone calls in sick
 
 ```bash
@@ -142,7 +185,7 @@ Edit the `min` and `max` headcounts in `rota/data/shifts.json`. No code change.
 
 ```bash
 npm run check      # typecheck + tests
-npm test           # 31 tests over the constraint and cover rules
+npm test           # 39 tests over the router, constraints and cover
 npm run typecheck
 ```
 

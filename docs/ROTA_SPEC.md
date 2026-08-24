@@ -141,6 +141,13 @@ the reason each person was ruled out, which is what turns "no waitress
 available Friday lunch" into "everyone who can wait on is already at their
 five-day limit".
 
+**The router is the single entry point.** `routeSlot()` in
+`engine/eligibility.ts` takes one slot and the state of the week and returns
+ranked candidates plus a reason for everyone excluded. Weekly generation,
+gap repair, absence backfill and the `npm run router` console are all callers
+of it — there is one implementation of the rules, so no two features can
+disagree about who may work what.
+
 **Backfill reuses the same router.** `findCover()` in `engine/backfill.ts`
 rebuilds the week, removes the absent person's shifts, and re-routes just those
 slots against the rota that is still standing — so the options it returns are
@@ -270,6 +277,7 @@ the old sheet have been dropped.
 ## 7. Running it
 
 ```bash
+npm run router -- --role SECURITY --free        # ask the router directly
 npm run rota -- --week 2026-08-24 --out out    # generate a week
 npm run cover -- --absent samir --date 2026-08-27   # backfill an absence
 npm run matrix                                  # regenerate the capability matrix

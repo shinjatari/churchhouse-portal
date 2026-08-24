@@ -11,7 +11,8 @@
     "test": "node --test rota/tests/*.test.ts",
     "check": "npm run typecheck && npm test",
     "matrix": "node rota/src/io/matrix.ts > docs/CAPABILITY_MATRIX.md",
-    "cover": "node rota/src/io/cover.ts"
+    "cover": "node rota/src/io/cover.ts",
+    "router": "node rota/src/io/router.ts"
   },
   "engines": {
     "node": ">=22.18"

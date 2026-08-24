@@ -90,7 +90,7 @@ export function findCover(options: FindCoverOptions): CoverReport {
       assignment,
       slot,
       options: candidates.slice(0, maxOptions).map((candidate) =>
-        describeOption(candidate.staff, candidate.score, candidate.rationale, slot, state, config),
+        explainCandidate(candidate.staff, candidate.score, candidate.rationale, slot, state, config),
       ),
       blocked: rejections,
     });
@@ -100,7 +100,11 @@ export function findCover(options: FindCoverOptions): CoverReport {
   return { weekStart, absent, dates, shifts, suggestion, unresolved };
 }
 
-function describeOption(
+/**
+ * Turns a routed candidate into something a manager can act on: the hours it
+ * would take them to, and anything legal-but-worth-knowing about the pick.
+ */
+export function explainCandidate(
   staff: StaffMember,
   score: number,
   rationale: string,
