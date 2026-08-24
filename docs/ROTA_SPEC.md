@@ -141,6 +141,14 @@ the reason each person was ruled out, which is what turns "no waitress
 available Friday lunch" into "everyone who can wait on is already at their
 five-day limit".
 
+**Backfill reuses the same router.** `findCover()` in `engine/backfill.ts`
+rebuilds the week, removes the absent person's shifts, and re-routes just those
+slots against the rota that is still standing — so the options it returns are
+already legal given everyone else's hours, rest and day counts. It returns both
+a per-shift menu and a mutually consistent ring-round order, because picks
+interact: two shifts a part-timer could each take alone may breach their cap
+together.
+
 **Validation is independent of scheduling.** `validateRota()` re-derives every
 hard rule from the finished assignments rather than trusting the scheduler, so
 a bug in the router surfaces as a breach instead of a silently illegal rota.
@@ -262,9 +270,10 @@ the old sheet have been dropped.
 ## 7. Running it
 
 ```bash
-npm run rota -- --week 2026-08-24 --out out   # generate a week
-node rota/src/io/matrix.ts > docs/CAPABILITY_MATRIX.md
-npm run check                                  # typecheck + tests
+npm run rota -- --week 2026-08-24 --out out    # generate a week
+npm run cover -- --absent samir --date 2026-08-27   # backfill an absence
+npm run matrix                                  # regenerate the capability matrix
+npm run check                                   # typecheck + tests
 ```
 
 Outputs `rota-<week>.md`, `.csv`, `.json` and `.html`. The CLI exits non-zero

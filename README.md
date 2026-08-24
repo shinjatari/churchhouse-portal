@@ -101,6 +101,37 @@ That one is a real finding rather than a scheduling failure: six people can
 manage and only three cannot, so the floor bench runs out before the week does.
 Signing one more person off to wait on tables closes it.
 
+### When someone calls in sick
+
+```bash
+npm run cover -- --absent samir --date 2026-08-27
+```
+
+```
+Cover for Samir — 27 Aug
+
+THU 27 Aug · 16:00–23:00 · Kitchen Porter / Potwash
+  NOBODY AVAILABLE
+    blocked by: NO_SKILL x10, INSUFFICIENT_REST x2, DOUBLE_SHIFT x2, MAX_DAYS_PER_WEEK x1
+    Oli: only 10.0h rest around 2026-08-28 09:00-17:00 (min 11h)
+    Rahul: already on Kitchen Lead 11:00-17:00 that day
+    Zain: only 10.0h rest around 2026-08-28 09:00-17:00 (min 11h)
+```
+
+It rebuilds the week as it currently stands, takes that person's shifts back
+out, and re-runs the router over just those slots — so every name it offers
+already fits around what everyone else is carrying. Each option shows the hours
+it would take them to and flags anything a manager should know before ringing
+round: over target, a tight turnaround, their fifth day, a step up in role.
+
+Where more than one shift needs covering it also prints a **ring-round order**
+that works as a set. Those picks are checked together, so it will not offer the
+same part-timer for two shifts that would put them over their cap — something
+the per-shift lists cannot see on their own.
+
+`--from`/`--to` covers a holiday rather than one day, and `--rota <file>` works
+from a saved rota if you have hand-edited one. `--json` for piping.
+
 ### Changing cover levels
 
 Edit the `min` and `max` headcounts in `rota/data/shifts.json`. No code change.
@@ -111,7 +142,7 @@ Edit the `min` and `max` headcounts in `rota/data/shifts.json`. No code change.
 
 ```bash
 npm run check      # typecheck + tests
-npm test           # 20 tests over the constraint rules
+npm test           # 31 tests over the constraint and cover rules
 npm run typecheck
 ```
 

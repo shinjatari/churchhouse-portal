@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Church House Banbury — booking portal and staff rota engine",
+  "description": "Church House Banbury \u2014 booking portal and staff rota engine",
   "scripts": {
     "rota": "node rota/src/io/cli.ts",
     "rota:week": "node rota/src/io/cli.ts --week 2026-08-24 --out out",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --test rota/tests/*.test.ts",
     "check": "npm run typecheck && npm test",
-    "matrix": "node rota/src/io/matrix.ts > docs/CAPABILITY_MATRIX.md"
+    "matrix": "node rota/src/io/matrix.ts > docs/CAPABILITY_MATRIX.md",
+    "cover": "node rota/src/io/cover.ts"
   },
   "engines": {
     "node": ">=22.18"
