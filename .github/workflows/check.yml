@@ -1,0 +1,35 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Node 22.18+ runs the .ts sources directly, so there is no build step.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      # The capability matrix is generated from team.json. If someone changes
+      # who is signed off for what and forgets to regenerate it, the committed
+      # copy silently goes stale — so fail here rather than mislead a manager.
+      - name: Capability matrix is up to date
+        run: |
+          npm run matrix
+          git diff --exit-code -- docs/CAPABILITY_MATRIX.md \
+            || { echo "::error::docs/CAPABILITY_MATRIX.md is stale — run 'npm run matrix' and commit the result"; exit 1; }

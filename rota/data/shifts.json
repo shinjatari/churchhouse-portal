@@ -1,0 +1,175 @@
+{
+  "$comment": [
+    "Trading-week shift templates. Quiet Mon-Thu, full Fri/Sat, shorter Sunday.",
+    "min = headcount that must be on the floor (an unfilled min is reported as a gap).",
+    "max = headcount the engine tops up to when spare contracted capacity exists.",
+    "Adjust these numbers to change cover levels — no code change needed."
+  ],
+  "templates": [
+    {
+      "id": "KITCHEN_DAY_WEEKDAY",
+      "label": "Kitchen Day",
+      "band": "MORNING",
+      "department": "KITCHEN",
+      "start": "11:00",
+      "end": "17:00",
+      "days": ["MON", "TUE", "WED", "THU"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "KITCHEN_LEAD", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "CHEF", "min": 0, "max": 1, "priority": "NICE_TO_HAVE" }
+      ]
+    },
+    {
+      "id": "KITCHEN_EVENING_WEEKDAY",
+      "label": "Kitchen Evening",
+      "band": "EVENING",
+      "department": "KITCHEN",
+      "start": "16:00",
+      "end": "23:00",
+      "days": ["MON", "TUE", "WED", "THU"],
+      "requiresKeyHolder": false,
+      "demand": [
+        { "role": "CHEF", "min": 1, "max": 2, "priority": "CRITICAL" },
+        { "role": "KITCHEN_PORTER", "min": 1, "max": 1, "priority": "HIGH" }
+      ]
+    },
+    {
+      "id": "FOH_MORNING_WEEKDAY",
+      "label": "Front of House Morning",
+      "band": "MORNING",
+      "department": "FLOOR",
+      "start": "10:00",
+      "end": "17:00",
+      "days": ["MON", "TUE", "WED", "THU"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "DUTY_MANAGER", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "BARISTA", "min": 1, "max": 1, "priority": "HIGH" },
+        { "role": "WAITER", "min": 0, "max": 1, "priority": "NICE_TO_HAVE" }
+      ]
+    },
+    {
+      "id": "FOH_EVENING_WEEKDAY",
+      "label": "Front of House Evening",
+      "band": "EVENING",
+      "department": "FLOOR",
+      "start": "16:00",
+      "end": "00:00",
+      "days": ["MON", "TUE", "WED", "THU"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "DUTY_MANAGER", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "BARTENDER", "min": 1, "max": 2, "priority": "CRITICAL" },
+        { "role": "WAITER", "min": 1, "max": 2, "priority": "HIGH" },
+        { "role": "FOOD_RUNNER", "min": 0, "max": 1, "priority": "STANDARD" }
+      ]
+    },
+
+    {
+      "id": "KITCHEN_DAY_PEAK",
+      "label": "Kitchen Day",
+      "band": "MORNING",
+      "department": "KITCHEN",
+      "start": "09:00",
+      "end": "17:00",
+      "days": ["FRI", "SAT", "SUN"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "KITCHEN_LEAD", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "CHEF", "min": 1, "max": 2, "priority": "HIGH" }
+      ]
+    },
+    {
+      "id": "KITCHEN_EVENING_PEAK",
+      "label": "Kitchen Evening",
+      "band": "EVENING",
+      "department": "KITCHEN",
+      "start": "16:00",
+      "end": "00:00",
+      "days": ["FRI", "SAT"],
+      "requiresKeyHolder": false,
+      "demand": [
+        { "role": "KITCHEN_LEAD", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "CHEF", "min": 1, "max": 2, "priority": "CRITICAL" },
+        { "role": "KITCHEN_PORTER", "min": 1, "max": 1, "priority": "HIGH" }
+      ]
+    },
+    {
+      "id": "KITCHEN_EVENING_SUNDAY",
+      "label": "Kitchen Evening",
+      "band": "EVENING",
+      "department": "KITCHEN",
+      "start": "16:00",
+      "end": "22:00",
+      "days": ["SUN"],
+      "requiresKeyHolder": false,
+      "demand": [
+        { "role": "CHEF", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "KITCHEN_PORTER", "min": 1, "max": 1, "priority": "HIGH" }
+      ]
+    },
+    {
+      "id": "FOH_MORNING_PEAK",
+      "label": "Front of House Morning",
+      "band": "MORNING",
+      "department": "FLOOR",
+      "start": "09:00",
+      "end": "17:00",
+      "days": ["FRI", "SAT", "SUN"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "DUTY_MANAGER", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "BARISTA", "min": 1, "max": 1, "priority": "HIGH" },
+        { "role": "WAITER", "min": 1, "max": 2, "priority": "HIGH" },
+        { "role": "HOST", "min": 0, "max": 1, "priority": "NICE_TO_HAVE" }
+      ]
+    },
+    {
+      "id": "FOH_EVENING_PEAK",
+      "label": "Front of House Evening",
+      "band": "EVENING",
+      "department": "FLOOR",
+      "start": "16:00",
+      "end": "00:00",
+      "days": ["FRI", "SAT"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "DUTY_MANAGER", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "BARTENDER", "min": 1, "max": 2, "priority": "CRITICAL" },
+        { "role": "WAITER", "min": 1, "max": 2, "priority": "HIGH" },
+        { "role": "FOOD_RUNNER", "min": 1, "max": 1, "priority": "STANDARD" },
+        { "role": "GLASS_COLLECTOR", "min": 0, "max": 1, "priority": "NICE_TO_HAVE" }
+      ]
+    },
+    {
+      "id": "FOH_EVENING_SUNDAY",
+      "label": "Front of House Evening",
+      "band": "EVENING",
+      "department": "FLOOR",
+      "start": "16:00",
+      "end": "23:00",
+      "days": ["SUN"],
+      "requiresKeyHolder": true,
+      "demand": [
+        { "role": "DUTY_MANAGER", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "BARTENDER", "min": 1, "max": 1, "priority": "CRITICAL" },
+        { "role": "WAITER", "min": 1, "max": 1, "priority": "HIGH" },
+        { "role": "FOOD_RUNNER", "min": 0, "max": 1, "priority": "NICE_TO_HAVE" }
+      ]
+    },
+    {
+      "id": "DOOR_PEAK",
+      "label": "Door",
+      "band": "CLOSE",
+      "department": "SECURITY",
+      "start": "20:00",
+      "end": "00:00",
+      "days": ["FRI", "SAT"],
+      "requiresKeyHolder": false,
+      "demand": [
+        { "role": "SECURITY", "min": 1, "max": 1, "priority": "CRITICAL" }
+      ]
+    }
+  ]
+}
